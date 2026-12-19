@@ -11,8 +11,12 @@ router.get('/', (req, res) => {
     res.send('Hola, bienvenidos a la panaderia rico pan');
 });
 
-router.get('/catalogo', (req, res) => {
-    res.sendFile(path.join(__dirname, '..', '..', 'catalogo.html'));
+router.get('/catalogo', (req, res, next) => {
+    res.sendFile(path.join(__dirname, '..', 'public', 'catalogo.html'), (err) => {
+        if (err) {
+            next(err);
+        }
+    });
 });
 
 export default router;
